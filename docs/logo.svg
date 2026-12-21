@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img"
+     aria-label="Four lanes converge on a checked digest">
+  <rect width="128" height="128" rx="28" fill="#16213a"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 34H16V94H26 M102 34H112V94H102" stroke="#4f6fa8" stroke-width="5"/>
+    <path d="M34 30V47Q34 61 51 61H77Q94 61 94 47V30 M54 30V61 M74 30V61"
+          stroke="#7fa7ff" stroke-width="7"/>
+    <path d="M44 86L58 99L84 74" stroke="#5fe3a1" stroke-width="8"/>
+  </g>
+</svg>

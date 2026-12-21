@@ -1,0 +1,42 @@
+// Copyright 2026 The twox-hash-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+#![targets("x86_64-linux")]
+
+use twox_hash::{XxHash32, XxHash64};
+
+ghost { from Rattle.twox_hash.specs use xxh32, xxh64 };
+
+/// The two calls to write give the same digest as hashing the concatenation.
+#[total]
+pub fn parts32(seed: u32, first: &[u8], second: &[u8]) -> u32
+    ensures { result ≡ xxh32 seed (first.now ++ second.now) }
+{
+    let mut h = XxHash32::with_seed(seed);
+    h.write(first);
+    h.write(second);
+    h.finish_32()
+}
+
+#[total]
+pub fn parts64(seed: u64, first: &[u8], second: &[u8]) -> u64
+    ensures { result ≡ xxh64 seed (first.now ++ second.now) }
+{
+    let mut h = XxHash64::with_seed(seed);
+    h.write(first);
+    h.write(second);
+    h.finish()
+}
+
+#[unconfined]
+fn main() {
+    let a = XxHash32::oneshot(1234, b"some bytes");
+    let mut h = XxHash64::with_seed(1234);
+    h.write(b"some ");
+    h.write(b"bytes");
+    assert!(h.finish() == 0xeab5_5659_a496_d78b);
+    println!("XXH32 {:08x}  XXH64 {:016x}", a, h.finish());
+
+    assert!(a == parts32(1234, b"some", b" bytes"));
+    assert!(h.finish() == parts64(1234, b"so", b"me bytes"));
+}

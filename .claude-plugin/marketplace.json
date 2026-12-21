@@ -1,0 +1,15 @@
+{
+  "name": "twox-hash-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use twox-hash-rattle, a Rattle port of XXH32 and XXH64 with verified streaming.",
+  "plugins": [
+    {
+      "name": "twox-hash-rattle",
+      "source": "./",
+      "description": "Use twox-hash-rattle, a Rattle port of XXH32 and XXH64 with verified streaming."
+    }
+  ]
+}

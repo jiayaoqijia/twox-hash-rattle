@@ -1,0 +1,38 @@
+-- Copyright 2026 The twox-hash-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.example.crate.needs use parts32-returns-goal, parts64-returns-goal
+from Rattle.twox_hash.specs use digest32, digest64, write32, write64, new32, new64
+from Rattle.twox_hash.specs.Lemmas use digest32-new, digest64-new, write32-append, write64-append
+from std.List use ◌++◌
+from std.Path use ap, ◌∙◌
+
+pub ruleset default_tactic = (auto)
+
+pub parts32-returns {𝓁} : parts32-returns-goal {𝓁}
+parts32-returns known =
+    let a = known.args.first.now in
+    let b = known.args.second.now in
+    let seed = known.args.seed in
+    known.finish_32.ensures.value
+    ∙ ap digest32
+        (known.write-2.ensures.value
+          ∙ ap (write32 b) (known.write.ensures.value ∙ ap (write32 a) known.with_seed-h.ensures.value)
+          ∙ write32-append a b (new32 seed))
+    ∙ digest32-new seed (a ++ b)
+
+pub parts64-returns {𝓁} : parts64-returns-goal {𝓁}
+parts64-returns known =
+    let a = known.args.first.now in
+    let b = known.args.second.now in
+    let seed = known.args.seed in
+    known.finish.ensures.value
+    ∙ ap digest64
+        (known.write-2.ensures.value
+          ∙ ap (write64 b) (known.write.ensures.value ∙ ap (write64 a) known.with_seed-h.ensures.value)
+          ∙ write64-append a b (new64 seed))
+    ∙ digest64-new seed (a ++ b)
